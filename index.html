@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>V-Taper Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#151a22; --muted:#5d6778; --line:#dde2ea;
+  --accent:#2f5fd0; --accent-soft:#e4ebfb; --done:#1f8a5b;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f131a; --surface:#171d27; --fg:#e8ecf3; --muted:#98a3b6; --line:#273041;
+  --accent:#7ea2ff; --accent-soft:#1d2840; --done:#4cc28a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:620px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.15rem;font-weight:700}
+.lede{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.shape{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.shape svg{flex:none;width:64px;height:84px}
+.shape p{margin:0;font-size:.92rem;min-width:0}
+.shape b{color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tabs button{font:600 .9rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tabs button:focus-visible,.ex:focus-visible,.reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.day{display:grid;gap:10px}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dayhead small{color:var(--muted);font-size:.85rem}
+.list{display:grid;gap:8px}
+.ex{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.vids{display:grid;gap:6px}
+.vid span{display:grid;line-height:1.15}
+.vid small{font-weight:500;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vid{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:600 .88rem var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;text-align:left}
+.vid:hover{background:var(--accent-soft)}
+.vid:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:420px){.ex{grid-template-columns:24px 1fr;padding:12px}.ex .sets{grid-column:2;justify-self:start}.vid{padding:0 10px}}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center}
+.ex[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
+.ex[aria-pressed="true"] .box::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ex[aria-pressed="true"] .name{text-decoration:line-through;color:var(--muted)}
+.name{font-weight:600;min-width:0}
+.why{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.sets{font:600 .88rem var(--body);font-variant-numeric:tabular-nums;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--done);width:0;transition:width .25s}
+.reset{justify-self:start;background:none;border:none;color:var(--muted);font:500 .85rem var(--body);text-decoration:underline;cursor:pointer;padding:4px 0}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.rules ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.rules li{max-width:62ch}
+.no{color:var(--muted)}
+.kg{display:block;margin-top:2px;font-weight:600;font-size:.84rem;color:var(--fg)}
+/* video pop-up */
+.player{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,11,16,.82);padding:16px}
+.player[hidden]{display:none}
+.pbox{width:min(900px,100%);display:grid;gap:10px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.phead b{font:700 1rem var(--display);min-width:0}
+.phead small{display:block;font:500 .8rem var(--body);color:#b9c2d0}
+.close{flex:none;min-width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:#151a22;font:600 .9rem var(--body);padding:0 16px;cursor:pointer}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header>
+    <h1>V-Taper Plan</h1>
+    <p class="lede">Wide shoulders and back, small waist, lean and toned. Built for a model look, not for bulk. Tap an exercise when you finish it. Tap Video to watch a short, hand-picked tutorial right here on the page.</p>
+  </header>
+
+  <div class="shape" aria-label="Target shape">
+    <svg viewBox="0 0 64 84" aria-hidden="true"><path d="M4 14 L60 14 L44 54 L20 54 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="7" r="5" fill="var(--accent)"/><path d="M22 56 L26 82 M42 56 L38 82" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <p><b>The trick:</b> build the side shoulders and the lats (wide back), keep the waist small. Moderate weights, 10–15 reps, slow and clean. That gives shape without size.</p>
+  </div>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section class="day" id="day" aria-live="polite"></section>
+
+  <section class="rules">
+    <h2>Rules for a lean, beautiful look</h2>
+    <ul>
+      <li><b>Reps 10–15, stop 1–2 reps before failure.</b> Heavy 3–5 rep lifting builds thickness, which you don't want.</li>
+      <li><b>Waist stays small:</b> no heavy side bends or weighted oblique twists. Do planks and the stomach vacuum instead.</li>
+      <li><b>Cardio:</b> walk to the gym and back, plus 10–15 min incline walk after training. Keeps you lean and the muscles visible.</li>
+      <li><b>Food:</b> eat about what you need, a little more on gym days. Protein at every meal, around 100–110 g a day (Magerquark, eggs, lentils, chicken, milk).</li>
+      <li><b>Sleep 7–8 h.</b> Muscles and skin both look better.</li>
+      <li><b>Stand tall every day:</b> chest up, shoulders back and down, chin slightly in. Looks 2–4 cm taller straight away.</li>
+      <li class="no">Results: posture and shoulders in about 6–8 weeks, a clear V-shape in 4–6 months if you stay consistent.</li>
+    </ul>
+  </section>
+
+  <section class="rules">
+    <h2>Face care for a model look</h2>
+    <ul>
+      <li><b>Lower body fat</b> shows the jawline and cheekbones more than any face exercise. The gym plan does this.</li>
+      <li><b>Skin, 2 min a day:</b> wash morning and night, moisturiser, sunscreen SPF 30+ every morning, also in winter (Balea or Nivea from dm or Rossmann is fine).</li>
+      <li><b>Lips:</b> lip balm every day, the cold air dries them. Drink 2–3 litres of water.</li>
+      <li><b>Eyes:</b> sleep 7–8 h, less screen before bed. Puffy in the morning: cold water or a cold spoon.</li>
+      <li><b>Forehead:</b> no eyebrow-raising exercises, they make lines deeper. Relax it, don't frown at screens.</li>
+      <li><b>Grooming:</b> clean beard line on cheeks and neck, tidy the stray hairs between the eyebrows.</li>
+      <li><b>Less salt and sugar:</b> the face looks less puffy and sharper.</li>
+      <li class="no">Face exercises tone a little. They don't change the shape of lips, eyes or bones.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="pbox">
+    <div class="phead"><b id="ptitle"></b><button class="close" id="pclose">Close</button></div>
+    <div class="frame" id="pframe"></div>
+  </div>
+</div>
+
+<script>
+{
+const PLAN=[
+ {id:"mon",tab:"Mon · Gym",title:"Shoulders + Back",note:"At McFit, machines + dumbbells · The V-shape day",ex:[
+  ["Lat pulldown, wide grip","Makes the back wider","3×12","machine 35–45 kg"],
+  ["Side raises (dumbbells)","The most important for a V","4×15","dumbbells 4–6 kg each"],
+  ["Seated cable row","Back thickness + posture","3×12","machine 35–45 kg"],
+  ["Machine shoulder press, light","Rounded shoulders","3×10","machine 15–25 kg"],
+  ["Face pulls","Fixes round shoulders","3×15","cable 12–20 kg"],
+  ["Dead hang","Opens shoulders, decompresses spine","3×30 s","body weight"]]},
+ {id:"tue",tab:"Tue · Gym",title:"Legs + Core",note:"At McFit · Lean legs, flat stomach",ex:[
+  ["Leg press","Balanced legs, not heavy","3×12","machine 60–80 kg"],
+  ["Romanian deadlift (dumbbells)","Hamstrings + glutes, straight back","3×12","dumbbells 8–12 kg each"],
+  ["Walking lunges","Tone and balance","3×10 each leg","body weight, then dumbbells 4–6 kg each"],
+  ["Plank","Tight waist","3×40 s"],
+  ["Stomach vacuum","Pulls the waist in","5×15 s"],
+  ["Incline walk","Stay lean","12 min"]]},
+ {id:"thu",tab:"Thu · Gym",title:"Chest + Arms + Back",note:"At McFit · Upper chest gives a model frame",ex:[
+  ["Incline dumbbell press","Upper chest, nice under a shirt","3×10","dumbbells 8–12 kg each"],
+  ["Assisted pull-ups","Wide back","3×8","machine assist 30–40 kg (less help = harder)"],
+  ["Side raises (cable)","More shoulder width","3×15","cable 3–7 kg"],
+  ["Cable fly, light","Chest shape","3×12","cable 5–10 kg"],
+  ["Biceps curl + triceps pushdown","Toned arms, light","2×12 each","curl dumbbells 6–8 kg each · pushdown cable 15–25 kg"],
+  ["Doorway chest stretch","Opens posture","2×30 s"]]},
+ {id:"sat",tab:"Sat · Gym",title:"Full Body + Posture",note:"At McFit · Light day, all over",ex:[
+  ["Smith machine squat, light","Full legs","3×12","machine bar only, then add 10–20 kg"],
+  ["Hip thrust","Glutes for posture","3×12","body weight, then 20–40 kg"],
+  ["Lat pulldown, close grip","Back width","3×12","machine 35–45 kg"],
+  ["Side raises (dumbbells)","Again, they grow slowly","3×15","dumbbells 4–6 kg each"],
+  ["Hanging knee raises","Flat stomach","3×12"],
+  ["Hip flexor + cat–cow stretch","Stand straighter","5 min"]]},
+ {id:"daily",tab:"Home · Posture",title:"Posture routine",note:"At home, every day",ex:[
+  ["Chin tucks","Fixes the forward head","2×10"],
+  ["Wall angels","Shoulders back and down","2×10"],
+  ["Doorway chest stretch","Opens the chest","2×30 s"],
+  ["Hip flexor stretch","Straightens the lower back","2×30 s each"],
+  ["Cat–cow","Mobile spine","10 slow"],
+  ["Stomach vacuum","Smaller waist","3×15 s"]]},
+ {id:"face",tab:"Home · Face",title:"Face routine",note:"Daily at the mirror, after posture",ex:[
+  ["Chin lift","Jaw and neck: head back, lower lip over top lip","5×10 s"],
+  ["Chin tucks","Sharper jaw in photos","10×5 s"],
+  ["Smile lift","Cheeks: closed-lip smile, push cheeks up","5×10 s"],
+  ["Fish face","Cheeks: suck in and hold","5×10 s"],
+  ["Lip press","Tones the lips: press, hold, relax","10×5 s"],
+  ["Eye relax","Palms over closed eyes, then look far away","30 s + 20 s"],
+  ["Tongue posture","Whole tongue on the roof of the mouth, all day","habit"]]}
+];
+/* One chosen short tutorial per exercise: [label, YouTube id, length, channel] */
+const VID={
+ "Lat pulldown, wide grip":[["Video","lueEJGjTuPQ","1:05","Bodybuilding.com"]],
+ "Side raises (dumbbells)":[["Video","PzsMitRdI_8","2:01","Max Euceda"]],
+ "Seated cable row":[["Video","vwHG9Jfu4sw","2:00","Max Euceda"]],
+ "Machine shoulder press, light":[["Video","3R14MnZbcpw","2:26","Colossus Fitness"]],
+ "Face pulls":[["Video","eTCBSFlCJ_s","0:26","NASM"]],
+ "Dead hang":[["Video","3CEmHJXbNpc","2:30","Adam McCubbin"]],
+ "Leg press":[["Video","K5n2vg3oZa4","3:48","Colossus Fitness"]],
+ "Romanian deadlift (dumbbells)":[["Video","hQgFixeXdZo","1:19","J2FIT"]],
+ "Walking lunges":[["Video","Pbmj6xPo-Hw","1:50","Buff Dudes"]],
+ "Plank":[["Video","6LqqeBtFn9M","2:45","Get Exercise Confident"]],
+ "Stomach vacuum":[["Video","j9wLVOBpNjc","3:01","Fraser Wilson"]],
+ "Incline walk":[["Video","MJ1Jdu1QTUk","1:19","Eric Roberts"]],
+ "Incline dumbbell press":[["Video","IP4oeKh1Sd4","2:00","Max Euceda"]],
+ "Assisted pull-ups":[["Video","wFj808u2HWU","1:12","PureGym"]],
+ "Side raises (cable)":[["Video","Z5FA9aq3L6A","0:15","PureGym"]],
+ "Cable fly, light":[["Video","hrh0K1Oo7Yc","4:56","Colossus Fitness"]],
+ "Biceps curl + triceps pushdown":[["Curl","XE_pHwbst04","2:39","Fit Father Project"],["Pushdown","-zLyUAo1gMw","2:00","Max Euceda"]],
+ "Doorway chest stretch":[["Video","CEQMx4zFwYs","0:45","MidwestOrtho"]],
+ "Smith machine squat, light":[["Video","3PpzYOubZ5A","0:15","Gerardi Performance"]],
+ "Hip thrust":[["Video","pUdIL5x0fWg","0:36","Nuffield Health"]],
+ "Lat pulldown, close grip":[["Video","IjoFCmLX7z0","0:16","PureGym"]],
+ "Hanging knee raises":[["Video","l7OroezzX9k","0:23","Runna"]],
+ "Hip flexor + cat–cow stretch":[["Hip","ktgtEWGhFd8","0:20","Gerardi Performance"],["Cat–cow","1Y0YjXS9sKI","1:03","Hinge Health"]],
+ "Chin tucks":[["Video","u8C5LgpK3r4","1:16","Anti-Fragile PT"]],
+ "Wall angels":[["Video","1UU4VvklQ44","1:18","Vive Health"]],
+ "Hip flexor stretch":[["Video","ktgtEWGhFd8","0:20","Gerardi Performance"]],
+ "Cat–cow":[["Video","1Y0YjXS9sKI","1:03","Hinge Health"]],
+ "Chin lift":[["Video","Js5rAbszOpw","2:57","Face Yoga Method"]],
+ "Smile lift":[["Video","0nWL3PdkRUw","4:26","Face Yoga Method"]],
+ "Fish face":[["Video","mLYm4ItAuro","0:29","Leap Fitness"]],
+ "Lip press":[["Video","tziyHnv8EPc","5:37","Face Yoga Expert"]],
+ "Eye relax":[["Video","f_5ub7pP9fU","1:01","Dr. Rudrani Banik"]],
+ "Tongue posture":[["Video","J42EMhxFyos","3:19","Peachie Speechie"]]};
+const KEY="vtaper-ticks-v1";
+let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+let current=(()=>{const d=new Date().getDay();return {1:"mon",2:"tue",4:"thu",6:"sat"}[d]||"daily"})();
+const tabs=document.getElementById("tabs"),day=document.getElementById("day");
+const player=document.getElementById("player"),pframe=document.getElementById("pframe"),ptitle=document.getElementById("ptitle"),pclose=document.getElementById("pclose");
+let lastBtn=null;
+function openVideo(title,id,len,ch,btn){
+  lastBtn=btn;
+  ptitle.textContent="";ptitle.append(title);const s=document.createElement("small");s.textContent=`${ch} · ${len}`;ptitle.append(s);
+  pframe.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${title.replace(/"/g,"&quot;")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  player.hidden=false;document.body.style.overflow="hidden";pclose.focus();
+}
+function closeVideo(){pframe.innerHTML="";player.hidden=true;document.body.style.overflow="";if(lastBtn)lastBtn.focus()}
+pclose.onclick=closeVideo;
+player.addEventListener("click",e=>{if(e.target===player)closeVideo()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!player.hidden)closeVideo()});
+function renderTabs(){tabs.innerHTML="";PLAN.forEach(p=>{const b=document.createElement("button");b.id="tab-"+p.id;b.setAttribute("role","tab");b.setAttribute("aria-selected",p.id===current);b.textContent=p.tab;b.onclick=()=>{current=p.id;renderTabs();renderDay()};tabs.appendChild(b)})}
+function renderDay(){const p=PLAN.find(x=>x.id===current);const t=ticks[p.id]||[];
+ const done=p.ex.filter((_,i)=>t[i]).length;
+ day.innerHTML=`<div class="dayhead"><h2>${p.title}</h2><small>${p.note} · ${done}/${p.ex.length} done</small></div><div class="progress"><i style="width:${done/p.ex.length*100}%"></i></div><div class="list"></div><button class="reset" id="reset-${p.id}">Start this day again</button>`;
+ const list=day.querySelector(".list");
+ p.ex.forEach(([n,w,s,kg],i)=>{const row=document.createElement("div");row.className="row";
+  const b=document.createElement("button");b.className="ex";b.id=`ex-${p.id}-${i}`;b.setAttribute("aria-pressed",!!t[i]);
+  b.innerHTML=`<span class="box"></span><span class="name">${n}<span class="why">${w}</span>${kg?`<span class="kg">Use: ${kg}</span>`:""}</span><span class="sets">${s}</span>`;
+  b.onclick=()=>{ticks[p.id]=ticks[p.id]||[];ticks[p.id][i]=!ticks[p.id][i];save();renderDay()};
+  const vids=document.createElement("div");vids.className="vids";
+  (VID[n]||[]).forEach(([lab,id,len,ch])=>{const a=document.createElement("button");a.type="button";a.className="vid";
+   a.title=`${ch} · ${len}`;
+   a.setAttribute("aria-label",`Watch ${lab==="Video"?n:lab}, ${len} video by ${ch}`);
+   a.innerHTML=`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>${lab}<small>${len}</small></span>`;
+   a.onclick=()=>openVideo(lab==="Video"?n:`${n} — ${lab}`,id,len,ch,a);
+   vids.appendChild(a)});
+  row.append(b,vids);list.appendChild(row)});
+ day.querySelector(".reset").onclick=()=>{ticks[p.id]=[];save();renderDay()};}
+renderTabs();renderDay();
+}
+</script>
+</body></html>
