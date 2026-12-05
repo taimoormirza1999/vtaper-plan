@@ -3,119 +3,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#2f5fd0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="V-Taper">
 <title>V-Taper Plan</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#f3f5f8; --surface:#ffffff; --fg:#151a22; --muted:#5d6778; --line:#dde2ea;
-  --accent:#2f5fd0; --accent-soft:#e4ebfb; --done:#1f8a5b;
-  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
-}
+  --bg:#f2f4f8;--card:#fff;--fg:#141922;--muted:#5d6778;--line:#dde2ea;
+  --accent:#2f5fd0;--accent-soft:#e3eafb;--done:#1f8a5b;--done-soft:#e1f3ea;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,-apple-system,sans-serif;
+  color-scheme:light}
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0f131a; --surface:#171d27; --fg:#e8ecf3; --muted:#98a3b6; --line:#273041;
-  --accent:#7ea2ff; --accent-soft:#1d2840; --done:#4cc28a; color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
-.wrap{max-width:620px;margin:0 auto;display:grid;gap:22px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-h1{font-size:2rem;font-weight:800;letter-spacing:-.01em}
-h2{font-size:1.15rem;font-weight:700}
-.lede{color:var(--muted);margin:6px 0 0;max-width:60ch}
-.shape{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.shape svg{flex:none;width:64px;height:84px}
-.shape p{margin:0;font-size:.92rem;min-width:0}
-.shape b{color:var(--accent)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.tabs button{font:600 .9rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.tabs button:focus-visible,.ex:focus-visible,.reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.day{display:grid;gap:10px}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.dayhead small{color:var(--muted);font-size:.85rem}
-.list{display:grid;gap:8px}
-.ex{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);font:inherit;cursor:pointer}
-.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
-.vids{display:grid;gap:6px}
-.vid span{display:grid;line-height:1.15}
-.vid small{font-weight:500;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.vid{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:600 .88rem var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;text-align:left}
-.vid:hover{background:var(--accent-soft)}
-.vid:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:420px){.ex{grid-template-columns:24px 1fr;padding:12px}.ex .sets{grid-column:2;justify-self:start}.vid{padding:0 10px}}
-.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center}
-.ex[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
-.ex[aria-pressed="true"] .box::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.ex[aria-pressed="true"] .name{text-decoration:line-through;color:var(--muted)}
-.name{font-weight:600;min-width:0}
-.why{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
-.sets{font:600 .88rem var(--body);font-variant-numeric:tabular-nums;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--done);width:0;transition:width .25s}
-.reset{justify-self:start;background:none;border:none;color:var(--muted);font:500 .85rem var(--body);text-decoration:underline;cursor:pointer;padding:4px 0}
-.rules{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
-.rules ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.rules li{max-width:62ch}
-.no{color:var(--muted)}
-.kg{display:block;margin-top:2px;font-weight:600;font-size:.84rem;color:var(--fg)}
+  --bg:#0e1219;--card:#171d27;--fg:#e9edf4;--muted:#9aa5b8;--line:#283142;
+  --accent:#7ea2ff;--accent-soft:#1d2840;--done:#4cc28a;--done-soft:#163126;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 var(--body);
+  padding:0 max(14px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* sticky top: title, day pills, progress */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 10px;margin:0 -14px;padding-inline:14px}
+.title{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font:800 1.35rem var(--display);margin:0}
+.title small{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px -14px 0;padding:0 14px 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:grid;justify-items:center;gap:1px;min-width:62px;padding:7px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tab b{font-size:.92rem}
+.tab span{font-size:.7rem;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] span{color:#fff;opacity:.85}
+.tab.today:not([aria-selected="true"]){border-color:var(--accent)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.progress{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--done);border-radius:99px;transition:width .3s}
+.bar small{font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* day */
+.dayhead{margin:8px 0 12px}
+h2{font:800 1.6rem/1.1 var(--display);margin:0}
+.dayhead p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;transition:background .2s,border-color .2s}
+.card.done{background:var(--done-soft);border-color:var(--done)}
+.chead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.card.done .num{background:var(--done);color:#fff}
+.nm{flex:1}
+.nm b{display:block;font-size:1.05rem;line-height:1.25}
+.nm span{display:block;color:var(--muted);font-size:.85rem}
+.vid{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
+.vid small{opacity:.8;font-weight:500}
+.vid.alt{background:var(--accent-soft);color:var(--accent)}
+.vids{display:flex;flex-direction:column;gap:6px}
+.use{display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:600}
+.chip.kg{color:var(--fg)}
+.chip.rep{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.sets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.set{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:transform .1s}
+.set:active{transform:scale(.94)}
+.set[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#fff}
+.set.one{width:auto;padding:0 16px;font-size:.9rem}
+.sets em{font-style:normal;color:var(--muted);font-size:.8rem;margin-left:2px}
+
+.finish{display:none;text-align:center;background:var(--done);color:#fff;border-radius:16px;padding:16px;margin-top:12px;font-weight:600}
+.finish.show{display:block}
+.reset{margin:14px 0 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.88rem}
+
+/* tips */
+.tips{margin-top:22px;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;color:var(--accent);font-weight:500}
+details[open] summary::after{content:"–"}
+details ul{margin:0 0 14px;padding-left:18px;display:grid;gap:7px;font-size:.93rem}
+.muted{color:var(--muted)}
+
+/* rest timer */
+.rest{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,150%);z-index:30;width:min(520px,calc(100% - 28px));
+  background:#141922;color:#fff;border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s}
+.rest.show{transform:translate(-50%,0)}
+.rest .t{font:800 1.6rem var(--display);font-variant-numeric:tabular-nums;min-width:68px}
+.rest .l{flex:1;font-size:.85rem;color:#b9c2d0;line-height:1.2}
+.rest button{min-height:44px;padding:0 12px;border-radius:12px;border:0;background:#2a3344;color:#fff;font-weight:600;cursor:pointer}
+.rest button.go{background:#fff;color:#141922}
+.rest.over{background:var(--done)}
+
 /* video pop-up */
-.player{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,11,16,.82);padding:16px}
+.player{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,11,16,.86);padding:16px}
 .player[hidden]{display:none}
 .pbox{width:min(900px,100%);display:grid;gap:10px}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
-.phead b{font:700 1rem var(--display);min-width:0}
+.phead b{font:700 1rem var(--display)}
 .phead small{display:block;font:500 .8rem var(--body);color:#b9c2d0}
-.close{flex:none;min-width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:#151a22;font:600 .9rem var(--body);padding:0 16px;cursor:pointer}
+.close{flex:none;min-width:44px;height:44px;border-radius:99px;border:0;background:#fff;color:#141922;font-weight:600;padding:0 18px;cursor:pointer}
 .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head><body>
-
 <div class="wrap">
-  <header>
-    <h1>V-Taper Plan</h1>
-    <p class="lede">Wide shoulders and back, small waist, lean and toned. Built for a model look, not for bulk. Tap an exercise when you finish it. Tap Video to watch a short, hand-picked tutorial right here on the page.</p>
-  </header>
-
-  <div class="shape" aria-label="Target shape">
-    <svg viewBox="0 0 64 84" aria-hidden="true"><path d="M4 14 L60 14 L44 54 L20 54 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="7" r="5" fill="var(--accent)"/><path d="M22 56 L26 82 M42 56 L38 82" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>
-    <p><b>The trick:</b> build the side shoulders and the lats (wide back), keep the waist small. Moderate weights, 10–15 reps, slow and clean. That gives shape without size.</p>
+  <div class="top">
+    <div class="title"><h1>V-Taper Plan</h1><small>Lean · posture · shape</small></div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div class="bar"><div class="progress"><i id="pbar"></i></div><small id="ptext">0/0 sets</small></div>
   </div>
 
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <section class="day" id="day" aria-live="polite"></section>
+  <main id="day"></main>
 
-  <section class="rules">
-    <h2>Rules for a lean, beautiful look</h2>
-    <ul>
-      <li><b>Reps 10–15, stop 1–2 reps before failure.</b> Heavy 3–5 rep lifting builds thickness, which you don't want.</li>
-      <li><b>Waist stays small:</b> no heavy side bends or weighted oblique twists. Do planks and the stomach vacuum instead.</li>
-      <li><b>Cardio:</b> walk to the gym and back, plus 10–15 min incline walk after training. Keeps you lean and the muscles visible.</li>
-      <li><b>Food:</b> eat about what you need, a little more on gym days. Protein at every meal, around 100–110 g a day (Magerquark, eggs, lentils, chicken, milk).</li>
-      <li><b>Sleep 7–8 h.</b> Muscles and skin both look better.</li>
-      <li><b>Stand tall every day:</b> chest up, shoulders back and down, chin slightly in. Looks 2–4 cm taller straight away.</li>
-      <li class="no">Results: posture and shoulders in about 6–8 weeks, a clear V-shape in 4–6 months if you stay consistent.</li>
-    </ul>
+  <section class="tips">
+    <details>
+      <summary>How this plan works</summary>
+      <ul>
+        <li><b>Tap a numbered box after each set.</b> A rest timer starts by itself. The card turns green when all sets are done.</li>
+        <li><b>Tap ▶ Video</b> to watch how to do it, right here. Close it and you're back where you were.</li>
+        <li>Ticks clear by themselves the next time you open that day, so every workout starts fresh.</li>
+        <li><b>The trick:</b> build the side shoulders and the lats (wide back), keep the waist small. Moderate weights, 10–15 reps, slow and clean. That gives shape without size.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Rules for a lean look</summary>
+      <ul>
+        <li><b>Reps 10–15, stop 1–2 reps before failure.</b> Heavy 3–5 rep lifting builds thickness, which you don't want.</li>
+        <li><b>Waist stays small:</b> no heavy side bends or weighted oblique twists. Do planks and the stomach vacuum instead.</li>
+        <li><b>Cardio:</b> walk to the gym and back, plus 10–15 min incline walk after training.</li>
+        <li><b>Food:</b> eat about what you need, a little more on gym days. Protein at every meal, around 100–110 g a day (Magerquark, eggs, lentils, chicken, milk).</li>
+        <li><b>Sleep 7–8 h.</b> Muscles and skin both look better.</li>
+        <li><b>Stand tall every day:</b> chest up, shoulders back and down, chin slightly in.</li>
+        <li class="muted">Results: posture and shoulders in about 6–8 weeks, a clear V-shape in 4–6 months if you stay consistent.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Face care</summary>
+      <ul>
+        <li><b>Lower body fat</b> shows the jawline and cheekbones more than any face exercise.</li>
+        <li><b>Skin, 2 min a day:</b> wash morning and night, moisturiser, sunscreen SPF 30+ every morning, also in winter (Balea or Nivea from dm or Rossmann is fine).</li>
+        <li><b>Lips:</b> lip balm every day. Drink 2–3 litres of water.</li>
+        <li><b>Eyes:</b> sleep 7–8 h, less screen before bed. Puffy in the morning: cold water or a cold spoon.</li>
+        <li><b>Forehead:</b> no eyebrow-raising exercises, they make lines deeper.</li>
+        <li><b>Grooming:</b> clean beard line on cheeks and neck, tidy the stray hairs between the eyebrows.</li>
+        <li><b>Less salt and sugar:</b> the face looks less puffy and sharper.</li>
+        <li class="muted">Face exercises tone a little. They don't change the shape of lips, eyes or bones.</li>
+      </ul>
+    </details>
   </section>
+</div>
 
-  <section class="rules">
-    <h2>Face care for a model look</h2>
-    <ul>
-      <li><b>Lower body fat</b> shows the jawline and cheekbones more than any face exercise. The gym plan does this.</li>
-      <li><b>Skin, 2 min a day:</b> wash morning and night, moisturiser, sunscreen SPF 30+ every morning, also in winter (Balea or Nivea from dm or Rossmann is fine).</li>
-      <li><b>Lips:</b> lip balm every day, the cold air dries them. Drink 2–3 litres of water.</li>
-      <li><b>Eyes:</b> sleep 7–8 h, less screen before bed. Puffy in the morning: cold water or a cold spoon.</li>
-      <li><b>Forehead:</b> no eyebrow-raising exercises, they make lines deeper. Relax it, don't frown at screens.</li>
-      <li><b>Grooming:</b> clean beard line on cheeks and neck, tidy the stray hairs between the eyebrows.</li>
-      <li><b>Less salt and sugar:</b> the face looks less puffy and sharper.</li>
-      <li class="no">Face exercises tone a little. They don't change the shape of lips, eyes or bones.</li>
-    </ul>
-  </section>
+<div class="rest" id="rest" aria-live="polite">
+  <div class="t" id="rt">1:00</div>
+  <div class="l" id="rl">Rest, then next set</div>
+  <button id="rplus">+15 s</button>
+  <button class="go" id="rskip">Skip</button>
 </div>
 
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -128,51 +171,50 @@ h2{font-size:1.15rem;font-weight:700}
 <script>
 {
 const PLAN=[
- {id:"mon",tab:"Mon · Gym",title:"Shoulders + Back",note:"At McFit, machines + dumbbells · The V-shape day",ex:[
-  ["Lat pulldown, wide grip","Makes the back wider","3×12","machine 35–45 kg"],
-  ["Side raises (dumbbells)","The most important for a V","4×15","dumbbells 4–6 kg each"],
-  ["Seated cable row","Back thickness + posture","3×12","machine 35–45 kg"],
-  ["Machine shoulder press, light","Rounded shoulders","3×10","machine 15–25 kg"],
+ {id:"mon",d:"Mon",tab:"Gym",title:"Shoulders + Back",note:"McFit · The V-shape day",rest:75,ex:[
+  ["Lat pulldown, wide grip","Makes the back wider","3×12","35–45 kg"],
+  ["Side raises (dumbbells)","The most important for a V","4×15","4–6 kg each"],
+  ["Seated cable row","Back thickness + posture","3×12","35–45 kg"],
+  ["Machine shoulder press, light","Rounded shoulders","3×10","15–25 kg"],
   ["Face pulls","Fixes round shoulders","3×15","cable 12–20 kg"],
   ["Dead hang","Opens shoulders, decompresses spine","3×30 s","body weight"]]},
- {id:"tue",tab:"Tue · Gym",title:"Legs + Core",note:"At McFit · Lean legs, flat stomach",ex:[
-  ["Leg press","Balanced legs, not heavy","3×12","machine 60–80 kg"],
-  ["Romanian deadlift (dumbbells)","Hamstrings + glutes, straight back","3×12","dumbbells 8–12 kg each"],
-  ["Walking lunges","Tone and balance","3×10 each leg","body weight, then dumbbells 4–6 kg each"],
+ {id:"tue",d:"Tue",tab:"Gym",title:"Legs + Core",note:"McFit · Lean legs, flat stomach",rest:75,ex:[
+  ["Leg press","Balanced legs, not heavy","3×12","60–80 kg"],
+  ["Romanian deadlift (dumbbells)","Hamstrings + glutes, straight back","3×12","8–12 kg each"],
+  ["Walking lunges","Tone and balance","3×10 each leg","body weight → 4–6 kg each"],
   ["Plank","Tight waist","3×40 s"],
   ["Stomach vacuum","Pulls the waist in","5×15 s"],
   ["Incline walk","Stay lean","12 min"]]},
- {id:"thu",tab:"Thu · Gym",title:"Chest + Arms + Back",note:"At McFit · Upper chest gives a model frame",ex:[
-  ["Incline dumbbell press","Upper chest, nice under a shirt","3×10","dumbbells 8–12 kg each"],
-  ["Assisted pull-ups","Wide back","3×8","machine assist 30–40 kg (less help = harder)"],
+ {id:"thu",d:"Thu",tab:"Gym",title:"Chest + Arms + Back",note:"McFit · Upper chest gives a model frame",rest:75,ex:[
+  ["Incline dumbbell press","Upper chest, nice under a shirt","3×10","8–12 kg each"],
+  ["Assisted pull-ups","Wide back","3×8","assist 30–40 kg (less = harder)"],
   ["Side raises (cable)","More shoulder width","3×15","cable 3–7 kg"],
   ["Cable fly, light","Chest shape","3×12","cable 5–10 kg"],
-  ["Biceps curl + triceps pushdown","Toned arms, light","2×12 each","curl dumbbells 6–8 kg each · pushdown cable 15–25 kg"],
+  ["Biceps curl + triceps pushdown","Toned arms, light","2×12 each","curl 6–8 kg · pushdown 15–25 kg"],
   ["Doorway chest stretch","Opens posture","2×30 s"]]},
- {id:"sat",tab:"Sat · Gym",title:"Full Body + Posture",note:"At McFit · Light day, all over",ex:[
-  ["Smith machine squat, light","Full legs","3×12","machine bar only, then add 10–20 kg"],
-  ["Hip thrust","Glutes for posture","3×12","body weight, then 20–40 kg"],
-  ["Lat pulldown, close grip","Back width","3×12","machine 35–45 kg"],
-  ["Side raises (dumbbells)","Again, they grow slowly","3×15","dumbbells 4–6 kg each"],
+ {id:"sat",d:"Sat",tab:"Gym",title:"Full Body + Posture",note:"McFit · Light day, all over",rest:75,ex:[
+  ["Smith machine squat, light","Full legs","3×12","bar only → +10–20 kg"],
+  ["Hip thrust","Glutes for posture","3×12","body weight → 20–40 kg"],
+  ["Lat pulldown, close grip","Back width","3×12","35–45 kg"],
+  ["Side raises (dumbbells)","Again, they grow slowly","3×15","4–6 kg each"],
   ["Hanging knee raises","Flat stomach","3×12"],
   ["Hip flexor + cat–cow stretch","Stand straighter","5 min"]]},
- {id:"daily",tab:"Home · Posture",title:"Posture routine",note:"At home, every day",ex:[
+ {id:"daily",d:"Daily",tab:"Posture",title:"Posture routine",note:"At home · every day · ~10 min",rest:20,ex:[
   ["Chin tucks","Fixes the forward head","2×10"],
   ["Wall angels","Shoulders back and down","2×10"],
   ["Doorway chest stretch","Opens the chest","2×30 s"],
   ["Hip flexor stretch","Straightens the lower back","2×30 s each"],
   ["Cat–cow","Mobile spine","10 slow"],
   ["Stomach vacuum","Smaller waist","3×15 s"]]},
- {id:"face",tab:"Home · Face",title:"Face routine",note:"Daily at the mirror, after posture",ex:[
-  ["Chin lift","Jaw and neck: head back, lower lip over top lip","5×10 s"],
+ {id:"face",d:"Daily",tab:"Face",title:"Face routine",note:"At the mirror · after posture · ~8 min",rest:0,ex:[
+  ["Chin lift","Head back, lower lip over top lip","5×10 s"],
   ["Chin tucks","Sharper jaw in photos","10×5 s"],
-  ["Smile lift","Cheeks: closed-lip smile, push cheeks up","5×10 s"],
-  ["Fish face","Cheeks: suck in and hold","5×10 s"],
-  ["Lip press","Tones the lips: press, hold, relax","10×5 s"],
+  ["Smile lift","Closed-lip smile, push cheeks up","5×10 s"],
+  ["Fish face","Suck cheeks in and hold","5×10 s"],
+  ["Lip press","Press, hold, relax","10×5 s"],
   ["Eye relax","Palms over closed eyes, then look far away","30 s + 20 s"],
   ["Tongue posture","Whole tongue on the roof of the mouth, all day","habit"]]}
 ];
-/* One chosen short tutorial per exercise: [label, YouTube id, length, channel] */
 const VID={
  "Lat pulldown, wide grip":[["Video","lueEJGjTuPQ","1:05","Bodybuilding.com"]],
  "Side raises (dumbbells)":[["Video","PzsMitRdI_8","2:01","Max Euceda"]],
@@ -207,41 +249,82 @@ const VID={
  "Lip press":[["Video","tziyHnv8EPc","5:37","Face Yoga Expert"]],
  "Eye relax":[["Video","f_5ub7pP9fU","1:01","Dr. Rudrani Banik"]],
  "Tongue posture":[["Video","J42EMhxFyos","3:19","Peachie Speechie"]]};
-const KEY="vtaper-ticks-v1";
-let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ticks={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
-let current=(()=>{const d=new Date().getDay();return {1:"mon",2:"tue",4:"thu",6:"sat"}[d]||"daily"})();
-const tabs=document.getElementById("tabs"),day=document.getElementById("day");
-const player=document.getElementById("player"),pframe=document.getElementById("pframe"),ptitle=document.getElementById("ptitle"),pclose=document.getElementById("pclose");
-let lastBtn=null;
-function openVideo(title,id,len,ch,btn){
-  lastBtn=btn;
-  ptitle.textContent="";ptitle.append(title);const s=document.createElement("small");s.textContent=`${ch} · ${len}`;ptitle.append(s);
-  pframe.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${title.replace(/"/g,"&quot;")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  player.hidden=false;document.body.style.overflow="hidden";pclose.focus();
+
+/* "3×12" → 3 sets of "12"; big counts (10×5 s) or plain times = one box */
+function parse(s){const m=s.match(/^(\d+)×(.+)$/);if(m&&+m[1]<=5)return{n:+m[1],rep:m[2]};return{n:1,rep:s}}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayStr=(()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()})();
+const KEY="vtaper-sets-v2";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+function dayData(id){let d=store[id];if(!d||d.date!==todayStr){d=store[id]={date:todayStr,s:{}}}return d}
+const todayId={1:"mon",2:"tue",4:"thu",6:"sat"}[new Date().getDay()]||"daily";
+let current=todayId;
+
+const $=id=>document.getElementById(id);
+const tabs=$("tabs"),day=$("day");
+
+function renderTabs(){
+  tabs.innerHTML=PLAN.map(p=>`<button class="tab${p.id===todayId?" today":""}" role="tab" id="tab-${p.id}" aria-selected="${p.id===current}"><b>${p.id===todayId?"Today":p.d}</b><span>${p.tab}</span></button>`).join("");
+  PLAN.forEach(p=>$("tab-"+p.id).onclick=()=>{current=p.id;stopRest();renderTabs();renderDay();window.scrollTo({top:0})});
+  $("tab-"+current).scrollIntoView({inline:"nearest",block:"nearest"});
 }
+function counts(p){const d=dayData(p.id);let all=0,done=0;p.ex.forEach(([,, s],i)=>{const n=parse(s).n;all+=n;for(let k=0;k<n;k++)if(d.s[i]&&d.s[i][k])done++});return{all,done}}
+function updateBar(p){const c=counts(p);$("pbar").style.width=(c.all?c.done/c.all*100:0)+"%";$("ptext").textContent=`${c.done}/${c.all} sets`;
+  const f=day.querySelector(".finish");if(f)f.classList.toggle("show",c.all>0&&c.done===c.all)}
+
+function renderDay(){
+  const p=PLAN.find(x=>x.id===current),d=dayData(p.id);
+  day.innerHTML=`<div class="dayhead"><h2>${p.title}</h2><p>${p.note}</p></div><div class="list">`+
+  p.ex.map(([n,w,s,kg],i)=>{const {n:cnt,rep}=parse(s);const got=d.s[i]||[];
+    const vids=(VID[n]||[]).map(([lab,id,len,ch],j)=>`<button class="vid${j?" alt":""}" data-v="${i}-${j}" aria-label="Watch ${esc(lab==="Video"?n:lab)} video, ${len}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>${lab}<small>${len}</small></button>`).join("");
+    const boxes=cnt===1?`<button class="set one" data-s="${i}-0" aria-pressed="${!!got[0]}">${got[0]?"✓ Done":"Mark done"}</button>`:
+      Array.from({length:cnt},(_,k)=>`<button class="set" data-s="${i}-${k}" aria-pressed="${!!got[k]}" aria-label="Set ${k+1} of ${cnt}">${got[k]?"✓":k+1}</button>`).join("")+`<em>tap after each set</em>`;
+    const all=Array.from({length:cnt},(_,k)=>got[k]).every(Boolean);
+    return `<article class="card${all?" done":""}" id="card-${i}">
+      <div class="chead"><div class="num">${all?"✓":i+1}</div><div class="nm"><b>${esc(n)}</b><span>${esc(w)}</span></div><div class="vids">${vids}</div></div>
+      <div class="use"><span class="chip rep">${esc(cnt>1?cnt+" sets × "+rep:rep)}</span>${kg?`<span class="chip kg">${esc(kg)}</span>`:""}</div>
+      <div class="sets">${boxes}</div></article>`}).join("")+
+  `</div><div class="finish">Day done. Great work! 💪</div><button class="reset" id="reset">Clear today's ticks</button>`;
+
+  day.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    const [i,k]=b.dataset.s.split("-").map(Number);const ex=p.ex[i];const cnt=parse(ex[2]).n;
+    d.s[i]=d.s[i]||[];d.s[i][k]=!d.s[i][k];save();
+    const now=d.s[i][k];
+    renderDay();
+    if(now){
+      const doneEx=Array.from({length:cnt},(_,q)=>d.s[i][q]).every(Boolean);
+      if(p.rest&&cnt>1&&!doneEx)startRest(p.rest,"Rest, then set "+(d.s[i].filter(Boolean).length+1));
+      else if(p.rest&&doneEx&&i<p.ex.length-1)startRest(p.rest,"Next: "+p.ex[i+1][0]);
+      else stopRest();
+      if(doneEx&&i<p.ex.length-1){const nx=$("card-"+(i+1));if(nx)nx.scrollIntoView({behavior:"smooth",block:"center"})}
+    }
+  });
+  day.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.v.split("-").map(Number);const n=p.ex[i][0];const [lab,id,len,ch]=VID[n][j];openVideo(lab==="Video"?n:n+" · "+lab,id,len,ch,b)});
+  $("reset").onclick=()=>{d.s={};save();stopRest();renderDay()};
+  updateBar(p);
+}
+
+/* rest timer */
+let left=0,tick=null;const rest=$("rest");
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function startRest(sec,label){clearInterval(tick);left=sec;rest.classList.remove("over");rest.classList.add("show");$("rl").textContent=label;$("rt").textContent=fmt(left);$("rskip").textContent="Skip";
+  tick=setInterval(()=>{left--;if(left<=0){clearInterval(tick);$("rt").textContent="Go!";$("rl").textContent="Time for the next set";$("rskip").textContent="OK";rest.classList.add("over");beep();return}$("rt").textContent=fmt(left)},1000)}
+function stopRest(){clearInterval(tick);rest.classList.remove("show","over")}
+$("rskip").onclick=stopRest;
+$("rplus").onclick=()=>{if(rest.classList.contains("over")){startRest(15,$("rl").textContent)}else{left+=15;$("rt").textContent=fmt(left)}};
+
+/* video pop-up */
+const player=$("player"),pframe=$("pframe"),ptitle=$("ptitle");let lastBtn=null;
+function openVideo(title,id,len,ch,btn){lastBtn=btn;ptitle.textContent=title;const s=document.createElement("small");s.textContent=ch+" · "+len;ptitle.append(s);
+  pframe.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  player.hidden=false;document.body.style.overflow="hidden";$("pclose").focus()}
 function closeVideo(){pframe.innerHTML="";player.hidden=true;document.body.style.overflow="";if(lastBtn)lastBtn.focus()}
-pclose.onclick=closeVideo;
+$("pclose").onclick=closeVideo;
 player.addEventListener("click",e=>{if(e.target===player)closeVideo()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!player.hidden)closeVideo()});
-function renderTabs(){tabs.innerHTML="";PLAN.forEach(p=>{const b=document.createElement("button");b.id="tab-"+p.id;b.setAttribute("role","tab");b.setAttribute("aria-selected",p.id===current);b.textContent=p.tab;b.onclick=()=>{current=p.id;renderTabs();renderDay()};tabs.appendChild(b)})}
-function renderDay(){const p=PLAN.find(x=>x.id===current);const t=ticks[p.id]||[];
- const done=p.ex.filter((_,i)=>t[i]).length;
- day.innerHTML=`<div class="dayhead"><h2>${p.title}</h2><small>${p.note} · ${done}/${p.ex.length} done</small></div><div class="progress"><i style="width:${done/p.ex.length*100}%"></i></div><div class="list"></div><button class="reset" id="reset-${p.id}">Start this day again</button>`;
- const list=day.querySelector(".list");
- p.ex.forEach(([n,w,s,kg],i)=>{const row=document.createElement("div");row.className="row";
-  const b=document.createElement("button");b.className="ex";b.id=`ex-${p.id}-${i}`;b.setAttribute("aria-pressed",!!t[i]);
-  b.innerHTML=`<span class="box"></span><span class="name">${n}<span class="why">${w}</span>${kg?`<span class="kg">Use: ${kg}</span>`:""}</span><span class="sets">${s}</span>`;
-  b.onclick=()=>{ticks[p.id]=ticks[p.id]||[];ticks[p.id][i]=!ticks[p.id][i];save();renderDay()};
-  const vids=document.createElement("div");vids.className="vids";
-  (VID[n]||[]).forEach(([lab,id,len,ch])=>{const a=document.createElement("button");a.type="button";a.className="vid";
-   a.title=`${ch} · ${len}`;
-   a.setAttribute("aria-label",`Watch ${lab==="Video"?n:lab}, ${len} video by ${ch}`);
-   a.innerHTML=`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>${lab}<small>${len}</small></span>`;
-   a.onclick=()=>openVideo(lab==="Video"?n:`${n} — ${lab}`,id,len,ch,a);
-   vids.appendChild(a)});
-  row.append(b,vids);list.appendChild(row)});
- day.querySelector(".reset").onclick=()=>{ticks[p.id]=[];save();renderDay()};}
+
 renderTabs();renderDay();
 }
 </script>
